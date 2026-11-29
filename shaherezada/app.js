@@ -87,6 +87,17 @@ class Landing {
       const L = path.getTotalLength(), pt = path.getPointAtLength(L * k), m = path.getScreenCTM(), s = sec.getBoundingClientRect();
       return { x: m.a * pt.x + m.c * pt.y + m.e - s.left, y: m.b * pt.x + m.d * pt.y + m.f - s.top };
     };
+    const fitRing = (path) => {
+      const svg = path && path.ownerSVGElement;
+      if (!svg) return;
+      const w = svg.clientWidth, h = svg.clientHeight;
+      if (!w || !h) return;
+      if (!path.dataset.base) path.dataset.base = path.getAttribute('d');
+      const sx = w / 200, sy = h / 100;
+      let n = 0;
+      path.setAttribute('d', path.dataset.base.replace(/-?\d*\.?\d+/g, (v) => (parseFloat(v) * (n++ % 2 ? sy : sx)).toFixed(2)));
+      svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+    };
     const restAt = () => {
       const b = box(rest), W = q.offsetWidth, reach = 1.397 * W, x = b.r + 14;
       return { x: x, y: b.b - 6, rot: 65, sc: Math.max(0.6, Math.min(1, (sec.clientWidth - x - 10) / reach)), op: 1 };
@@ -123,7 +134,7 @@ class Landing {
     };
     // the pen draws a hand-made ring along an svg path
     const ring = (path, dur) => ({
-      dur: dur, e: sine,
+      dur: dur, e: sine, init: () => fitRing(path),
       at: (k, p) => { const pt = pathPt(path, k); return { x: pt.x, y: pt.y, rot: -4 + Math.sin(p * Math.PI * 2) * 2 }; },
       fx: (k) => { path.style.strokeDashoffset = (1 - k).toFixed(4); }
     });
@@ -150,7 +161,7 @@ class Landing {
     const act1 = [
       move(start(v2), 680, 0, out),
       write(v2, 0.16),
-      move(() => pathPt(v2ring, 0), 220, 6),
+      move(() => { fitRing(v2ring); return pathPt(v2ring, 0); }, 220, 6),
       ring(v2ring, 760),
       move(start(lines[0]), 520, 34),
       write(lines[0], 0.4),
@@ -162,7 +173,7 @@ class Landing {
       write(m1, 0.5, true),
       move(start(m2, true), 280, 14),
       write(m2, 0.4, true),
-      move(() => pathPt(m3ring, 0), 300, 16),
+      move(() => { fitRing(m3ring); return pathPt(m3ring, 0); }, 300, 16),
       ring(m3ring, 680),
       move(restAt, 920, 46)
     ];
