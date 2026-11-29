@@ -51,6 +51,7 @@ class Landing {
     this.win = win;
     update();
     this.setupQuill(r, win, doc, reduce);
+    this.setupSign(r, win, doc, reduce);
   }
   componentWillUnmount() {
     this.qDead = true;
@@ -201,6 +202,68 @@ class Landing {
       }, { threshold: 0.5 });
       this.qio.observe(verdict); this.qio.observe(promise);
     } else { promiseSeen = true; go(); }
+  }
+  setupSign(r, win, doc, reduce) {
+    const card = r.querySelector('.au-card');
+    const sig = card && card.querySelector('.sig');
+    const q = card && card.querySelector('.quill2');
+    const figs = Array.prototype.slice.call(r.querySelectorAll('.pf'));
+    let signDone = false;
+    const queue = [];
+    const drawFig = (f) => {
+      Array.prototype.slice.call(f.querySelectorAll('.pring')).forEach((p, i) => {
+        win.setTimeout(() => { p.style.strokeDashoffset = '0'; }, 250 + i * 450);
+      });
+    };
+    const figReady = (f) => {
+      if (f.dataset.ringed) return; f.dataset.ringed = '1';
+      if (signDone || !sig) drawFig(f); else { queue.push(f); win.setTimeout(() => { if (!signDone) drawFig(f); }, 3200); }
+    };
+    const finishSign = () => { signDone = true; queue.splice(0).forEach(drawFig); };
+    if (reduce || !('IntersectionObserver' in win)) {
+      if (sig) sig.style.setProperty('--w', '1');
+      Array.prototype.slice.call(r.querySelectorAll('.pring')).forEach((p) => { p.style.strokeDashoffset = '0'; });
+      return;
+    }
+    const fio = new win.IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { fio.unobserve(e.target); figReady(e.target); }
+    }), { threshold: 0.6 });
+    figs.forEach((f) => fio.observe(f));
+    if (!sig || !q) { signDone = true; return; }
+    const fontsReady = (doc.fonts && doc.fonts.ready) ? doc.fonts.ready : Promise.resolve();
+    const TX = 0.1434, TY = 0.9637;
+    const place = (x, y, rot, op) => {
+      const w = q.offsetWidth, h = q.offsetHeight;
+      q.style.transformOrigin = (TX * w).toFixed(1) + 'px ' + (TY * h).toFixed(1) + 'px';
+      q.style.transform = 'translate3d(' + (x - TX * w).toFixed(1) + 'px,' + (y - TY * h).toFixed(1) + 'px,0) rotate(' + rot.toFixed(2) + 'deg)';
+      q.style.opacity = String(op);
+    };
+    const lerp = (a, b, k) => a + (b - a) * k;
+    const out = (t) => 1 - Math.pow(1 - t, 3);
+    const sine = (t) => -(Math.cos(Math.PI * t) - 1) / 2;
+    const write = () => {
+      const c = card.getBoundingClientRect(), s = sig.getBoundingClientRect();
+      const x0 = s.left - c.left, x1 = s.right - c.left, y = s.top - c.top + s.height * 0.74;
+      const steps = [
+        { dur: 560, e: out, f: (k) => [lerp(c.width + 30, x0, k), lerp(y + 70, y, k), lerp(-18, -4, k), Math.min(1, k * 2)] },
+        { dur: Math.max(900, (x1 - x0) / 0.28), e: sine, f: (k, p) => { sig.style.setProperty('--w', k.toFixed(4)); return [lerp(x0, x1, k), y + Math.sin(p * Math.PI * 7) * 2.5, -4 + Math.sin(p * Math.PI * 4) * 2, 1]; } },
+        { dur: 520, e: out, f: (k) => [x1 + 46 * k, y - 80 * k, -4 + 14 * k, 1 - k] }
+      ];
+      let i = 0, t0 = win.performance.now();
+      const frame = (now) => {
+        if (this.qDead) return;
+        const st = steps[i], p = Math.min(1, (now - t0) / st.dur), v = st.f(st.e(p), p);
+        place(v[0], v[1], v[2], v[3]);
+        if (p >= 1) { i += 1; t0 = now; }
+        if (i < steps.length) win.requestAnimationFrame(frame);
+        else { q.style.opacity = '0'; sig.style.setProperty('--w', '1'); finishSign(); }
+      };
+      win.requestAnimationFrame(frame);
+    };
+    const sio = new win.IntersectionObserver((es) => {
+      if (es.some((e) => e.isIntersecting)) { sio.disconnect(); win.setTimeout(() => fontsReady.then(write), 750); }
+    }, { threshold: 0.5 });
+    sio.observe(card);
   }
   countUp(c, reduce, win) {
     const end = Number(c.getAttribute('data-count'));
