@@ -52,13 +52,44 @@ class Landing {
     update();
     this.setupQuill(r, win, doc, reduce);
     this.setupSign(r, win, doc, reduce);
+    this.setupShine(r, win, reduce);
+    this.syncArrows(r, win);
   }
   componentWillUnmount() {
     this.qDead = true;
     if (this.qio) this.qio.disconnect();
     if (this.qResize) this.win.removeEventListener('resize', this.qResize);
     if (this.io) this.io.disconnect();
+    if (this.sio) this.sio.disconnect();
+    if (this.arResize) this.win.removeEventListener('resize', this.arResize);
     if (this.win) { this.win.removeEventListener('scroll', this.onScroll); this.win.removeEventListener('resize', this.onScroll); }
+  }
+  setupShine(r, win, reduce) {
+    // Золотой блик и «зовущая» стрелка идут, пока кнопка на экране: при появлении и потом раз в 6 секунд.
+    const btns = Array.prototype.slice.call(r.querySelectorAll('.btn.shine'));
+    if (reduce || !btns.length || !('IntersectionObserver' in win)) return;
+    this.sio = new win.IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.target.hasAttribute('data-wait')) return;
+        e.target.classList.toggle('go', e.isIntersecting);
+      });
+    }, { threshold: 0.6 });
+    btns.forEach((b) => this.sio.observe(b));
+  }
+  syncArrows(r, win) {
+    // Если стрелка не помещается хотя бы в одну кнопку тарифов, убираем её в обеих, чтобы карточки выглядели одинаково.
+    const sec = r.querySelector('#tariffs');
+    const tb = sec ? Array.prototype.slice.call(sec.querySelectorAll('.tbtn .ar')) : [];
+    if (!tb.length) return;
+    let raf = 0;
+    const run = () => {
+      raf = 0;
+      sec.classList.remove('tnoar');
+      sec.classList.toggle('tnoar', tb.some((a) => win.getComputedStyle(a).display === 'none'));
+    };
+    this.arResize = () => { if (!raf) raf = win.requestAnimationFrame(run); };
+    win.addEventListener('resize', this.arResize);
+    run();
   }
   setupQuill(r, win, doc, reduce) {
     const hero = r.querySelector('.hero');
@@ -178,7 +209,7 @@ class Landing {
       ring(m3ring, 680),
       move(restAt, 920, 46)
     ];
-    const finish = () => { this.qDone = true; place(restAt()); if (btn) btn.classList.add('go'); };
+    const finish = () => { this.qDone = true; place(restAt()); if (btn) { btn.removeAttribute('data-wait'); btn.classList.add('go'); } };
     let promiseSeen = false, waiting = false;
     const startAct2 = () => { waiting = false; run(act2, finish); };
     const begin = () => {
