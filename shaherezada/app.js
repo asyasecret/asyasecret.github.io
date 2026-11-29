@@ -60,93 +60,136 @@ class Landing {
     if (this.win) { this.win.removeEventListener('scroll', this.onScroll); this.win.removeEventListener('resize', this.onScroll); }
   }
   setupQuill(r, win, doc, reduce) {
-    const q = r.querySelector('.quill');
-    const inks = Array.prototype.slice.call(r.querySelectorAll('.ink:not(.ink-static)'));
-    const rest = r.querySelector('.qrest');
-    if (!q || !inks.length || !rest) return;
-    const sec = q.offsetParent || q.parentNode;
+    const hero = r.querySelector('.hero');
+    const q = hero && hero.querySelector('.quill');
+    const rest = hero && hero.querySelector('.qrest');
+    if (!q || !rest) return;
+    const sec = q.offsetParent || hero;
+    const $ = (sel) => hero.querySelector(sel);
+    const v2 = $('.v2-num'), v2ring = $('.v2-ring .ring');
+    const lines = Array.prototype.slice.call(hero.querySelectorAll('.verdict .vl'));
+    const m1 = $('.m1'), m2 = $('.m2'), m3ring = $('.m3-ring .ring');
+    const verdict = $('.verdict'), promise = $('.hero-promise'), btn = $('.hero-cta .btn');
     const TX = 0.1434, TY = 0.9637;
-    const place = (x, y, rot, op, sc) => {
+    let cur = null;
+    const place = (p) => {
       const w = q.offsetWidth, h = q.offsetHeight;
       q.style.transformOrigin = (TX * w).toFixed(1) + 'px ' + (TY * h).toFixed(1) + 'px';
-      q.style.transform = 'translate3d(' + (x - TX * w).toFixed(1) + 'px,' + (y - TY * h).toFixed(1) + 'px,0) rotate(' + rot.toFixed(2) + 'deg) scale(' + (sc || 1).toFixed(3) + ')';
-      if (op != null) q.style.opacity = String(op);
+      q.style.transform = 'translate3d(' + (p.x - TX * w).toFixed(1) + 'px,' + (p.y - TY * h).toFixed(1) + 'px,0) rotate(' + p.rot.toFixed(2) + 'deg) scale(' + (p.sc || 1).toFixed(3) + ')';
+      q.style.opacity = String(p.op == null ? 1 : p.op);
+      cur = p;
     };
-    const rel = (rc) => { const b = sec.getBoundingClientRect(); return { l: rc.left - b.left, r: rc.right - b.left, b: rc.bottom - b.top }; };
+    const box = (el) => {
+      const s = sec.getBoundingClientRect(), c = el.getBoundingClientRect();
+      return { l: c.left - s.left, r: c.right - s.left, t: c.top - s.top, b: c.bottom - s.top, w: c.width, h: c.height };
+    };
+    const pathPt = (path, k) => {
+      const L = path.getTotalLength(), pt = path.getPointAtLength(L * k), m = path.getScreenCTM(), s = sec.getBoundingClientRect();
+      return { x: m.a * pt.x + m.c * pt.y + m.e - s.left, y: m.b * pt.x + m.d * pt.y + m.f - s.top };
+    };
     const restAt = () => {
-      const b = rel(rest.getBoundingClientRect());
-      const W = q.offsetWidth, reach = 1.397 * W, sw = sec.clientWidth;
-      if (sw - b.r - 24 >= reach) return { x: b.r + 12, y: b.b - 6, rot: 65, sc: 1 };
-      const sc = Math.min(0.9, (sw - 40) / reach);
-      const line = rest.parentNode.nextElementSibling;
-      const lb = line ? rel(line.getBoundingClientRect()).b : b.b + 14;
-      return { x: (b.l + b.r) / 2 - (reach * sc) / 2, y: lb + 0.47 * W * sc + 4, rot: 65, sc: sc };
+      const b = box(rest), W = q.offsetWidth, reach = 1.397 * W, x = b.r + 14;
+      return { x: x, y: b.b - 6, rot: 65, sc: Math.max(0.6, Math.min(1, (sec.clientWidth - x - 10) / reach)), op: 1 };
     };
-    const toRest = () => { const p = restAt(); place(p.x, p.y, p.rot, 1, p.sc); };
-    this.qResize = () => { if (this.qDone) toRest(); };
+    const showAll = () => {
+      lines.concat([v2]).forEach((el) => el && el.style.setProperty('--w', '1'));
+      [m1, m2, lines[1]].forEach((el) => el && el.style.setProperty('--u', '1'));
+      [v2ring, m3ring].forEach((p) => { if (p) p.style.strokeDashoffset = '0'; });
+    };
+    this.qResize = () => { if (this.qDone) place(restAt()); };
     win.addEventListener('resize', this.qResize);
     const fontsReady = (doc.fonts && doc.fonts.ready) ? doc.fonts.ready : Promise.resolve();
-    if (reduce) { fontsReady.then(() => { this.qDone = true; toRest(); }); return; }
-    inks.forEach((el) => el.style.setProperty('--u', '0'));
-    const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-    const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+    if (reduce) { fontsReady.then(() => { showAll(); this.qDone = true; place(restAt()); }); return; }
+
     const sine = (t) => -(Math.cos(Math.PI * t) - 1) / 2;
-    const run = () => {
-      const steps = [];
-      let cur = null;
-      inks.forEach((el, k) => {
-        const frags = Array.prototype.slice.call(el.getClientRects()).filter((f) => f.width > 2).map(rel);
-        const total = frags.reduce((a, f) => a + (f.r - f.l), 0) || 1;
-        let cum = 0;
-        frags.forEach((f, j) => {
-          const y = f.b - 3;
-          if (!cur) {
-            steps.push({ dur: 760, from: { x: -150, y: y + 26, rot: -14 }, to: { x: f.l, y: y, rot: -2 }, e: easeOut, fade: true });
-          } else {
-            steps.push({ dur: j === 0 ? 440 : 300, from: cur, to: { x: f.l, y: y, rot: -2 }, e: ease, arc: j === 0 ? 26 : 14 });
-          }
-          const w = f.r - f.l, c0 = cum;
-          steps.push({ dur: Math.max(280, w / 0.6), from: { x: f.l, y: y, rot: -2 }, to: { x: f.r, y: y, rot: -2 }, e: sine, wiggle: true,
-            ink: (p) => el.style.setProperty('--u', ((c0 + w * p) / total).toFixed(4)) });
-          cum += w;
-          cur = { x: f.r, y: y, rot: -2 };
-        });
-        el.style.setProperty('--u', '0');
-      });
-      const rp = restAt();
-      steps.push({ dur: 980, from: cur, to: rp, e: ease, arc: 48 });
-      let i = 0, t0 = win.performance.now();
+    const inOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const out = (t) => 1 - Math.pow(1 - t, 3);
+    const lerp = (a, b, k) => a + (b - a) * k;
+    // move the pen (lifted) to a point
+    const move = (target, dur, arc, e) => {
+      const st = { dur: dur, e: e || inOut };
+      st.init = () => { st.from = Object.assign({ sc: 1, op: 1 }, cur); st.to = Object.assign({ rot: -4, sc: 1, op: 1 }, target()); };
+      st.at = (k, p) => ({ x: lerp(st.from.x, st.to.x, k), y: lerp(st.from.y, st.to.y, k) - Math.sin(Math.PI * k) * (arc || 0),
+        rot: lerp(st.from.rot, st.to.rot, k), sc: lerp(st.from.sc, st.to.sc, k), op: st.from.op < 1 ? Math.min(1, p * 2.5) : 1 });
+      return st;
+    };
+    // the pen writes a single line of text left to right (clip reveal) — or draws an underline
+    const write = (el, speed, under) => {
+      const st = { e: sine, dur: 600 };
+      st.init = () => { st.b = box(el); st.dur = Math.max(320, Math.min(1300, st.b.w / speed)); st.y = under ? st.b.b - 3 : st.b.t + st.b.h * 0.8; };
+      st.at = (k, p) => ({ x: lerp(st.b.l, st.b.r, k), y: st.y, rot: -4 + Math.sin(p * Math.PI * 4) * 1.8 });
+      st.fx = (k) => { el.style.setProperty(under ? '--u' : '--w', k.toFixed(4)); if (!under && el.classList.contains('ink')) el.style.setProperty('--u', k.toFixed(4)); };
+      return st;
+    };
+    // the pen draws a hand-made ring along an svg path
+    const ring = (path, dur) => ({
+      dur: dur, e: sine,
+      at: (k, p) => { const pt = pathPt(path, k); return { x: pt.x, y: pt.y, rot: -4 + Math.sin(p * Math.PI * 2) * 2 }; },
+      fx: (k) => { path.style.strokeDashoffset = (1 - k).toFixed(4); }
+    });
+    const start = (el, under) => () => { const b = box(el); return { x: b.l, y: under ? b.b - 3 : b.t + b.h * 0.8 }; };
+    const run = (steps, done) => {
+      let i = -1, t0 = 0, st = null;
+      const next = (now) => {
+        i += 1;
+        if (i >= steps.length) { st = null; if (done) done(); return false; }
+        st = steps[i]; if (st.init) st.init(); t0 = now; return true;
+      };
       const frame = (now) => {
         if (this.qDead) return;
-        const st = steps[i];
-        const p = Math.min(1, (now - t0) / st.dur);
-        const k = st.e(p);
-        const x = st.from.x + (st.to.x - st.from.x) * k;
-        let y = st.from.y + (st.to.y - st.from.y) * k;
-        if (st.arc) y -= Math.sin(Math.PI * k) * st.arc;
-        let rot = st.from.rot + (st.to.rot - st.from.rot) * k;
-        if (st.wiggle) rot += Math.sin(p * Math.PI * 3) * 1.6;
-        const sc = (st.from.sc || 1) + ((st.to.sc || 1) - (st.from.sc || 1)) * k;
-        place(x, y, rot, st.fade ? Math.min(1, p * 2.5) : 1, sc);
-        if (st.ink) st.ink(k);
-        if (p >= 1) { i += 1; t0 = now; }
-        if (i < steps.length) win.requestAnimationFrame(frame);
-        else { this.qDone = true; inks.forEach((el) => el.style.setProperty('--u', '1')); toRest(); }
+        if (!st && !next(now)) return;
+        const p = Math.min(1, (now - t0) / st.dur), k = st.e(p);
+        place(st.at(k, p));
+        if (st.fx) st.fx(k);
+        if (p >= 1 && !next(now)) return;
+        win.requestAnimationFrame(frame);
       };
       win.requestAnimationFrame(frame);
     };
-    const t0 = win.performance.now();
-    const go = () => {
-      if (this.qStarted) return;
-      this.qStarted = true;
-      const wait = Math.max(0, 2250 - (win.performance.now() - t0));
-      win.setTimeout(() => fontsReady.then(run), wait);
+
+    const act1 = [
+      move(start(v2), 680, 0, out),
+      write(v2, 0.16),
+      move(() => pathPt(v2ring, 0), 220, 6),
+      ring(v2ring, 760),
+      move(start(lines[0]), 520, 34),
+      write(lines[0], 0.4),
+      move(start(lines[1]), 320, 12),
+      write(lines[1], 0.26)
+    ];
+    const act2 = [
+      move(start(m1, true), 520, 26),
+      write(m1, 0.5, true),
+      move(start(m2, true), 280, 14),
+      write(m2, 0.4, true),
+      move(() => pathPt(m3ring, 0), 300, 16),
+      ring(m3ring, 680),
+      move(restAt, 920, 46)
+    ];
+    const finish = () => { this.qDone = true; place(restAt()); if (btn) btn.classList.add('go'); };
+    let promiseSeen = false, waiting = false;
+    const startAct2 = () => { waiting = false; run(act2, finish); };
+    const begin = () => {
+      const s = sec.getBoundingClientRect(), b = box(v2);
+      place({ x: s.width + 90, y: b.t + b.h * 0.8 + 40, rot: -24, sc: 1, op: 0 });
+      run(act1, () => { if (promiseSeen) startAct2(); else waiting = true; });
     };
-    const para = inks[0].parentNode;
+    const t0 = win.performance.now();
+    let begun = false;
+    const go = () => {
+      if (begun) return; begun = true;
+      win.setTimeout(() => fontsReady.then(begin), Math.max(0, 1300 - (win.performance.now() - t0)));
+    };
     if ('IntersectionObserver' in win) {
-      this.qio = new win.IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { this.qio.disconnect(); go(); } }, { threshold: 0.45 });
-      this.qio.observe(para);
-    } else { go(); }
+      this.qio = new win.IntersectionObserver((es) => {
+        es.forEach((e) => {
+          if (!e.isIntersecting) return;
+          if (e.target === verdict) go();
+          if (e.target === promise) { promiseSeen = true; if (waiting) startAct2(); }
+        });
+      }, { threshold: 0.5 });
+      this.qio.observe(verdict); this.qio.observe(promise);
+    } else { promiseSeen = true; go(); }
   }
   countUp(c, reduce, win) {
     const end = Number(c.getAttribute('data-count'));
