@@ -4,24 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Шахерезада 2.0 — игра-тренажёр по сторителлингу · Asya Secret</title>
-<meta name="description" content="Игра-тренажёр по сторителлингу на 10 дней. Научитесь находить истории в своём опыте и собирать их так, чтобы вас дослушивали, к вам возвращались и у вас покупали. Старт 11 января.">
+<meta name="description" content="Игра-тренажёр по сторителлингу на 7 дней. Научитесь находить истории в своём опыте и собирать их так, чтобы вас дослушивали, к вам возвращались и у вас покупали. Старт 11 января.">
 <!--
-  НОВЫЙ ПОТОК — что поменять (всё остальное на странице общее):
+  ПОТОК — что поменять (всё остальное на странице общее):
   • дата старта «11 января»: первый экран (Старт), подпись под кнопкой в блоке «Зачем», подвал, meta description;
-  • анкета «до 10 января» — под кнопкой тарифа с наставником;
-  • цены: «Игрок» 6 900 → 3 900 и строка «Цена первого потока»; «С наставником» 19 900 → 12 900 и строка «Первые 3 места, далее — 19 900 ₽»;
-  • ссылки Продамуса на двух кнопках тарифов (новая цена = новая ссылка);
-  • число мест «6 мест» (плашка тарифа, подпись под кнопкой в «Зачем», пункт «Всего 6 мест»);
-  • цифры в блоке «Кто ведёт» — обновлять по факту;
-  • assets/og.jpg — картинка превью ссылки, на ней тоже дата старта;
-  • oferta.html: даты игры (п. 2.1), срок анкеты, срок доступа к материалам (п. 4.3), дата редакции.
+  • длительность «7 дней»: первый экран, «Зачем», блок тарифов, meta, og.jpg;
+  • «Игрок»: цены 990 → 1 490 → 1 990 переключает скрипт внизу страницы по датам (steps);
+    цену в Продамусе по той же ссылке меняют вручную в те же даты;
+  • «Игрок с наставником»: 4 900 ₽, «20 горячих стульев» (плашка тарифа, подпись в «Зачем», строка под списком);
+  • ссылки Продамуса на двух кнопках тарифов;
+  • assets/og.jpg — превью ссылки: на нём дата старта и «7 дней»;
+  • oferta.html: даты игры (п. 2.1), состав тарифов (2.2–2.3), срок доступа (4.3), возврат (6.2), дата редакции.
 -->
 <meta name="theme-color" content="#4E0C18">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://asyasecret.github.io/shaherezada/">
 <meta property="og:title" content="Шахерезада 2.0 — игра-тренажёр по сторителлингу">
-<meta property="og:description" content="Игра-тренажёр по сторителлингу на 10 дней. Научитесь находить истории в своём опыте и собирать их так, чтобы вас дослушивали, к вам возвращались и у вас покупали. Старт 11 января.">
-<meta property="og:image" content="https://asyasecret.github.io/shaherezada/assets/og.jpg?v=2">
+<meta property="og:description" content="Игра-тренажёр по сторителлингу на 7 дней. Научитесь находить истории в своём опыте и собирать их так, чтобы вас дослушивали, к вам возвращались и у вас покупали. Старт 11 января.">
+<meta property="og:image" content="https://asyasecret.github.io/shaherezada/assets/og.jpg?v=3">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,11 +42,11 @@
 <img class="hero-portrait" src="assets/portrait.webp" alt="Шахерезада. Портрет кисти Софи Андерсон, XIX век" width="794" height="1000">
 </div>
 <div class="hero-text">
-<p class="hero-label up" style="animation-delay:.25s">Игра-тренажёр по&nbsp;сторителлингу в&nbsp;Telegram · 10&nbsp;дней</p>
+<p class="hero-label up" style="animation-delay:.25s">Игра-тренажёр по&nbsp;сторителлингу в&nbsp;Telegram · 7&nbsp;дней</p>
 <h1 class="hero-title"><span class="mk"><span class="mki">Шахерезада</span></span><span class="v2"><span class="v2-num wr">2.0</span><svg class="v2-ring" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path class="ring" pathLength="1" vector-effect="non-scaling-stroke" d="M152 16 C112 2 44 6 18 36 C-2 60 38 94 112 90 C172 86 198 62 190 36 C184 16 152 4 108 8"/></svg></span></h1>
 <p class="hero-q up" style="animation-delay:.45s">Казнить или помиловать?</p>
 <p class="verdict"><span class="vl wr">Вас смотрят, но&nbsp;не&nbsp;покупают.</span><span class="vl vl2 wr ink qm">Чиню это.</span></p>
-<p class="hero-promise up" style="animation-delay:.6s">За 10 дней вы научитесь находить истории в&nbsp;собственном опыте, в&nbsp;работе с&nbsp;клиентами, в&nbsp;самых обычных днях, а&nbsp;потом собирать их так, чтобы вас <span class="ink qm m1">дослушивали</span>, к&nbsp;вам <span class="ink qm m2">возвращались</span> и&nbsp;у&nbsp;вас <span class="m3">покупали<svg class="m3-ring" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path class="ring" pathLength="1" vector-effect="non-scaling-stroke" d="M164 20 C120 4 46 8 16 38 C-4 62 40 96 116 92 C176 88 200 60 188 34 C180 16 150 6 104 12"/></svg></span>.</p>
+<p class="hero-promise up" style="animation-delay:.6s">За 7 дней вы научитесь находить истории в&nbsp;собственном опыте, в&nbsp;работе с&nbsp;клиентами, в&nbsp;самых обычных днях, а&nbsp;потом собирать их так, чтобы вас <span class="ink qm m1">дослушивали</span>, к&nbsp;вам <span class="ink qm m2">возвращались</span> и&nbsp;у&nbsp;вас <span class="m3">покупали<svg class="m3-ring" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path class="ring" pathLength="1" vector-effect="non-scaling-stroke" d="M164 20 C120 4 46 8 16 38 C-4 62 40 96 116 92 C176 88 200 60 188 34 C180 16 150 6 104 12"/></svg></span>.</p>
 <div class="hero-start up" style="animation-delay:.75s"><span class="hs-lab">Старт</span><span class="hs-date qrest">11 января</span></div>
 <div class="hero-cta up" style="animation-delay:.9s">
 <a class="btn gold shine arw" data-wait href="#tariffs">Иду на игру<span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a>
@@ -82,11 +82,11 @@
 </ol>
 <div class="fix" data-r>
 <p class="fix-lead">На «Шахерезаде 2.0» вы перестанете просто пересказывать события.</p>
-<p class="fix-b">За 10 дней вы освоите механику сильной истории: научитесь вытаскивать смысл, собирать его в&nbsp;цепляющую конструкцию и&nbsp;незаметно подводить аудиторию к&nbsp;покупке. Это работает в&nbsp;Reels, Stories*, Telegram и&nbsp;эфирах.</p>
+<p class="fix-b">За 7 дней вы освоите механику сильной истории: научитесь вытаскивать смысл, собирать его в&nbsp;цепляющую конструкцию и&nbsp;незаметно подводить аудиторию к&nbsp;покупке. Это работает в&nbsp;Reels, Stories*, Telegram и&nbsp;эфирах.</p>
 </div>
 <div data-r style="display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:22px">
 <a class="btn gold shine arw" href="#tariffs">Иду на игру<span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a>
-<p style="font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#C4A064">Старт 11 января · 6 мест с&nbsp;наставником</p>
+<p style="font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#C4A064">Старт 11 января · 20 горячих стульев</p>
 </div>
 </div>
 <div data-r style="flex:1 1 400px;min-width:0;max-width:470px;margin:0 auto;position:relative">
@@ -127,38 +127,41 @@
 <div class="hl" style="width:min(420px,70%);margin:0 auto"></div>
 <p class="eb" data-r style="color:#C4A064;text-align:center">Формат участия</p>
 <h2 data-r style="color:#F1DDA8;text-align:center;max-width:17em;margin:0 auto">Ваши истории начнут продавать.<br>Осталось выбрать, как&nbsp;идти</h2>
-<p data-r style="color:#E3CCC3;text-align:center;max-width:36em;margin:0 auto;font-size:17px">За 10 дней вы напишете минимум три сценария: охватный, вовлекающий и&nbsp;продающий. Сами или вместе со&nbsp;мной, с&nbsp;личной редактурой каждого текста.</p>
+<p data-r style="color:#E3CCC3;text-align:center;max-width:36em;margin:0 auto;font-size:17px">За 7 дней вы напишете минимум три сценария: охватный, вовлекающий и&nbsp;продающий. Сами или вместе со&nbsp;мной в&nbsp;прямом эфире.</p>
 <div class="row stg" style="align-items:flex-start;gap:22px;margin-top:10px">
 <div data-r style="flex:1 1 340px;min-width:0;position:relative;border-radius:20px;padding:34px 30px 30px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box;border:1px solid rgba(196,160,100,.45)">
 <p class="it" style="font-size:30px;color:#F1DDA8">Игрок</p>
-<p style="font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#E3CCC3">Пишете сами, учитесь на&nbsp;разборах</p>
-<div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap"><s style="font-family:'Playfair Display',Georgia,serif;font-size:22px;color:#ecd2c9;opacity:.75">6 900 ₽</s><span style="font-family:'Playfair Display',Georgia,serif;font-size:clamp(48px,6vw,64px);line-height:1;color:#F6EEE4">3 900 ₽</span></div>
-<p style="font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#F1DDA8">Цена первого потока</p>
+<p style="font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#E3CCC3">Пишете сами, учитесь на&nbsp;эфирах и&nbsp;разборах</p>
+<div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap"><span id="pl-price" style="font-family:'Playfair Display',Georgia,serif;font-size:clamp(48px,6vw,64px);line-height:1;color:#F6EEE4">990&nbsp;₽</span></div>
+<p id="pl-when" style="font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#F1DDA8">до&nbsp;31 декабря</p>
+<p id="pl-next" style="font-size:14px;line-height:1.5;color:#E3CCC3">с&nbsp;1&nbsp;января&nbsp;— 1&nbsp;490&nbsp;₽, за&nbsp;48&nbsp;часов до&nbsp;старта&nbsp;— 1&nbsp;990&nbsp;₽</p>
 <div class="hl" style="margin:8px 0 6px"></div>
 <p style="font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#C4A064">Что входит</p>
-<ul class="tl dk" style="font-size:15px;line-height:1.5"><li>10 дней практики: голосовое и&nbsp;задание каждый день</li><li>три типа сценариев, по&nbsp;несколько дней на&nbsp;каждый</li><li>механика истории: структура сценария, как найти хук и&nbsp;удержать внимание до&nbsp;финала</li><li>шаблоны сценариев и&nbsp;чек-листы самопроверки</li><li>общий чат участниц, разборы лучших работ и&nbsp;прямой эфир с&nbsp;ответами</li><li>доступ ко&nbsp;всем материалам ещё 2 недели после финала</li></ul>
-<p style="font-size:14px;color:#E3CCC3;opacity:.8">Личная проверка ваших работ в&nbsp;этот формат не&nbsp;входит.</p>
+<ul class="tl dk" style="font-size:15px;line-height:1.5"><li>7 дней практики: голосовое и&nbsp;задание каждый день</li><li>плюс 5 живых эфиров, запись доступна 48&nbsp;часов</li><li>три типа сценариев, по&nbsp;несколько дней на&nbsp;каждый</li><li>механика истории: структура сценария, как найти хук и&nbsp;удержать внимание до&nbsp;финала</li><li>шаблоны сценариев и&nbsp;чек-листы самопроверки</li><li>шаблон контент-плана: как разложить готовые сценарии по&nbsp;блогу на&nbsp;месяц вперёд</li><li>общий чат участниц и&nbsp;разборы лучших работ</li><li>доступ ко&nbsp;всем материалам ещё 2 недели после финала</li></ul>
+<div style="border:1px solid rgba(196,160,100,.5);background:rgba(241,221,168,.06);border-radius:14px;padding:14px 18px;margin:2px 0 4px">
+<p style="font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#C4A064;margin-bottom:6px">В подарок два гайда</p>
+<p style="font-size:15px;line-height:1.5;color:#F6EEE4">«Хуки для охвата и&nbsp;продаж» и&nbsp;«Удержание: открытая петля внимания»</p>
+</div>
 <p style="font-size:14px;line-height:1.5;color:#F1DDA8">Захотите наставника&nbsp;— доплатите разницу до&nbsp;старта, пока есть места.</p>
-<a class="btn enamel shine arw tbtn" href="https://link.payform.ru/?paymentLinkId=908b6f9e-b203-47dc-ada4-6cfdedca4a00" style="margin-top:14px"><span class="bt">Войти в&nbsp;игру · 3&nbsp;900&nbsp;₽</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a>
+<a class="btn enamel shine arw tbtn" href="https://link.payform.ru/?paymentLinkId=908b6f9e-b203-47dc-ada4-6cfdedca4a00" style="margin-top:14px"><span class="bt" id="pl-btn">Войти в&nbsp;игру · 990&nbsp;₽</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a>
 </div>
 <div class="acard" data-r style="flex:1.2 1 380px;min-width:0;position:relative;border-radius:20px;padding:34px 30px 30px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box;border:2px solid #C4A064;background:rgba(241,221,168,.07);box-shadow:0 30px 60px -30px rgba(0,0,0,.75)">
-<span style="position:absolute;top:-13px;right:20px;background:#F1DDA8;color:#4E0C18;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:5px 12px;border-radius:999px">6 мест</span>
+<span style="position:absolute;top:-13px;right:20px;background:#F1DDA8;color:#4E0C18;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:5px 12px;border-radius:999px">20 горячих стульев</span>
 <p class="it" style="font-size:30px;line-height:1.15;color:#F1DDA8">Игрок с&nbsp;наставником</p>
-<p style="font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#E3CCC3">С моей личной редактурой</p>
-<div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap"><s style="font-family:'Playfair Display',Georgia,serif;font-size:22px;color:#ecd2c9;opacity:.75">19 900 ₽</s><span style="font-family:'Playfair Display',Georgia,serif;font-size:clamp(48px,6vw,64px);line-height:1;color:#F6EEE4">12 900 ₽</span></div>
-<p style="font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#F1DDA8">Первые 3 места, далее — 19&nbsp;900&nbsp;₽</p>
+<p style="font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#E3CCC3">Горячий стул на&nbsp;эфирах</p>
+<div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap"><span style="font-family:'Playfair Display',Georgia,serif;font-size:clamp(48px,6vw,64px);line-height:1;color:#F6EEE4">4&nbsp;900&nbsp;₽</span></div>
 <p class="it" style="font-size:20px;line-height:1.4;color:#F1DDA8">Довожу ваши тексты до&nbsp;публикации вместе с&nbsp;вами.</p>
 <div style="display:flex;align-items:center;gap:14px;border:1px solid rgba(196,160,100,.6);background:rgba(241,221,168,.08);border-radius:14px;padding:12px 18px;margin:4px 0 2px">
 <span style="font-size:28px;font-weight:700;line-height:1;color:#F1DDA8">+</span>
 <span style="font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#F6EEE4">Всё, что входит в&nbsp;тариф «Игрок»</span>
 </div>
-<ul class="tl dk" style="font-size:15px;line-height:1.5;margin-top:4px"><li><b style="color: rgb(246, 238, 228); font-weight: 700">Личная проверка каждого задания</b> — с&nbsp;комментариями, что усилить</li><li><b style="color: rgb(246, 238, 228); font-weight: 700">Докрутка вашего сценария</b> — разбираю черновик, вы правите, я&nbsp;делаю финальную вычитку перед публикацией</li><li><b style="color:#F6EEE4;font-weight:700">Правки под ваш блог</b> — по&nbsp;ссылке из&nbsp;анкеты смотрю, для кого вы пишете, и&nbsp;подгоняю тексты под вашу аудиторию</li><li><b style="color:#F6EEE4;font-weight:700">Каждый сценарий работает на&nbsp;свою задачу</b> — помогаю усилить хук и&nbsp;убрать лишнее, чтобы охватный приводил новых подписчиков, вовлекающий выстраивал доверие, а&nbsp;продающий без неловкости подводил к&nbsp;вашему предложению</li><li><b style="color:#F6EEE4;font-weight:700">Шаблон контент-плана</b> — как разложить готовые сценарии по&nbsp;блогу на&nbsp;месяц вперёд</li><li><b style="color:#F6EEE4;font-weight:700">Всего 6 мест</b> — поэтому на&nbsp;каждую вашу работу у&nbsp;меня есть время</li></ul>
+<ul class="tl dk" style="font-size:15px;line-height:1.5;margin-top:4px"><li><b style="color:#F6EEE4;font-weight:700">Горячий стул</b>&nbsp;— на&nbsp;эфирах вы получаете разбор ваших текстов, историй и&nbsp;профиля. Говорю, что усилить, чтобы вас дочитывали и&nbsp;у&nbsp;вас покупали</li><li><b style="color:#F6EEE4;font-weight:700">Записи всех эфиров</b> остаются у&nbsp;вас навсегда</li><li><b style="color:#F6EEE4;font-weight:700">Ваши вопросы на&nbsp;эфирах</b>&nbsp;— первыми</li></ul>
 <div style="border:1px solid rgba(196,160,100,.5);background:rgba(241,221,168,.06);border-radius:14px;padding:16px 18px;margin:4px 0 8px">
 <p style="font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#C4A064;margin-bottom:6px">На выходе</p>
 <p style="font-size:15px;line-height:1.5;color:#F6EEE4">Минимум три сценария, доведённые вместе со&nbsp;мной до&nbsp;публикации. И&nbsp;понятная система для следующих текстов.</p>
 </div>
-<a class="btn gold shine arw tbtn" href="https://link.payform.ru/?paymentLinkId=42c68b5f-f731-447f-9f19-a24b03270728"><span class="bt">Войти в&nbsp;игру · 12&nbsp;900&nbsp;₽</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a>
-<p style="font-size:13px;color:#E3CCC3;text-align:center">После оплаты придёт короткая анкета: оставьте в&nbsp;ней ссылку на&nbsp;блог. Заполните её до&nbsp;10&nbsp;января.</p>
+<p style="font-size:14px;line-height:1.5;color:#F1DDA8">Горячих стульев всего 20. Когда их&nbsp;займут, тариф закроется.</p>
+<a class="btn gold shine arw tbtn" href="https://link.payform.ru/?paymentLinkId=42c68b5f-f731-447f-9f19-a24b03270728"><span class="bt">Горячий стул · 4&nbsp;900&nbsp;₽</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a>
 </div>
 </div>
 <p class="accept">Оплачивая участие, вы&nbsp;принимаете условия <a href="oferta.html">публичной оферты</a> и&nbsp;<a href="privacy.html">политики обработки персональных данных</a>.</p>
@@ -169,7 +172,7 @@
 <div class="wrap" style="max-width:820px;padding-top:40px">
 <p class="eb" data-r style="margin-bottom:12px">Вопросы</p>
 <h2 data-r style="margin-bottom:14px">Что обычно спрашивают</h2>
-<div class="faq" data-r data-open="false"><button type="button" class="qb" aria-expanded="false"><span class="q">Я не была в первой «Шахерезаде». Я разберусь?</span><span class="pl" aria-hidden="true">+</span></button><div class="ans"><div><p style="color:#5a3138">Да. «Шахерезада 2.0» — самостоятельная игра, первую часть проходить не нужно.</p></div></div></div><div class="faq" data-r data-open="false"><button type="button" class="qb" aria-expanded="false"><span class="q">Сколько времени потребуется в день?</span><span class="pl" aria-hidden="true">+</span></button><div class="ans"><div><p style="color:#5a3138">Голосовое длится 7–10 минут, задание — от 20 до 50 минут. В&nbsp;дни, когда пишете сценарий целиком,&nbsp;— до&nbsp;часа.</p></div></div></div><div class="faq" data-r data-open="false"><button type="button" class="qb" aria-expanded="false"><span class="q">Можно ли участвовать без продукта?</span><span class="pl" aria-hidden="true">+</span></button><div class="ans"><div><p style="color:#5a3138">Да, на любом тарифе. Продающую историю можно написать на&nbsp;услугу, консультацию или будущий продукт.</p></div></div></div><div class="faq" data-r data-open="false"><button type="button" class="qb" aria-expanded="false"><span class="q">Можно начать игроком, а&nbsp;потом взять наставника?</span><span class="pl" aria-hidden="true">+</span></button><div class="ans"><div><p style="color:#5a3138">Да, до старта, если остались места: вы доплачиваете разницу и&nbsp;заполняете короткую анкету.</p></div></div></div><div class="faq" data-r data-open="false"><button type="button" class="qb" aria-expanded="false"><span class="q">Я не&nbsp;умею писать. У&nbsp;меня получится?</span><span class="pl" aria-hidden="true">+</span></button><div class="ans"><div><p style="color:#5a3138">Да. Красиво писать не&nbsp;нужно: каждый день вы получаете голосовое, задание и&nbsp;шаблон. Материал берёте откуда угодно&nbsp;— из&nbsp;работы с&nbsp;клиентами, наблюдений, книг, новостей или из&nbsp;своей жизни, если хотите. Структура уже готова, вы только наполняете её. На&nbsp;тарифе с&nbsp;наставником я&nbsp;разбираю каждый ваш черновик и&nbsp;довожу его вместе с&nbsp;вами до&nbsp;публикации. К&nbsp;финалу у&nbsp;вас минимум три готовых сценария.</p></div></div></div>
+<div class="faq" data-r data-open="false"><button type="button" class="qb" aria-expanded="false"><span class="q">Я не была в первой «Шахерезаде». Я разберусь?</span><span class="pl" aria-hidden="true">+</span></button><div class="ans"><div><p style="color:#5a3138">Да. «Шахерезада 2.0» — самостоятельная игра, первую часть проходить не нужно.</p></div></div></div><div class="faq" data-r data-open="false"><button type="button" class="qb" aria-expanded="false"><span class="q">Сколько времени потребуется в день?</span><span class="pl" aria-hidden="true">+</span></button><div class="ans"><div><p style="color:#5a3138">Голосовое длится 7–10 минут, задание — от 20 до 50 минут. В&nbsp;дни, когда пишете сценарий целиком,&nbsp;— до&nbsp;часа.</p></div></div></div><div class="faq" data-r data-open="false"><button type="button" class="qb" aria-expanded="false"><span class="q">Можно ли участвовать без продукта?</span><span class="pl" aria-hidden="true">+</span></button><div class="ans"><div><p style="color:#5a3138">Да, на любом тарифе. Продающую историю можно написать на&nbsp;услугу, консультацию или будущий продукт.</p></div></div></div><div class="faq" data-r data-open="false"><button type="button" class="qb" aria-expanded="false"><span class="q">Можно начать игроком, а&nbsp;потом взять наставника?</span><span class="pl" aria-hidden="true">+</span></button><div class="ans"><div><p style="color:#5a3138">Да, до&nbsp;старта, пока остались горячие стулья: напишите мне в&nbsp;Telegram <a href="https://t.me/andalusia_espana">@andalusia_espana</a>, и&nbsp;я&nbsp;пришлю ссылку на&nbsp;доплату разницы.</p></div></div></div><div class="faq" data-r data-open="false"><button type="button" class="qb" aria-expanded="false"><span class="q">Я не&nbsp;умею писать. У&nbsp;меня получится?</span><span class="pl" aria-hidden="true">+</span></button><div class="ans"><div><p style="color:#5a3138">Да. Красиво писать не&nbsp;нужно: каждый день вы получаете голосовое, задание и&nbsp;шаблон. Материал берёте откуда угодно&nbsp;— из&nbsp;работы с&nbsp;клиентами, наблюдений, книг, новостей или из&nbsp;своей жизни, если хотите. Структура уже готова, вы только наполняете её. На&nbsp;тарифе с&nbsp;наставником вы садитесь в&nbsp;горячий стул: на&nbsp;эфирах я&nbsp;разбираю ваши тексты и&nbsp;довожу их&nbsp;вместе с&nbsp;вами до&nbsp;публикации. К&nbsp;финалу у&nbsp;вас минимум три готовых сценария.</p></div></div></div>
 <div class="faq" data-r data-open="false"><button type="button" class="qb" aria-expanded="false"><span class="q">Можно ли вернуть деньги?</span><span class="pl" aria-hidden="true">+</span></button><div class="ans"><div><p style="color:#5a3138">Да. До старта игры&nbsp;— полностью. После старта&nbsp;— за&nbsp;вычетом 1/10 стоимости за&nbsp;каждый прошедший день игры. Подробно&nbsp;— в&nbsp;<a href="oferta.html">оферте</a>.</p></div></div></div>
 </div>
 </section>
@@ -201,5 +204,25 @@
 </footer>
 
 </div>
+<script>
+/* Цена «Игрока» по московскому времени. Цену в Продамусе меняет Ася вручную 1 и 9 января. */
+(function () {
+  var nb = '\u00a0';
+  var steps = [
+    { until: Date.parse('2026-12-31T23:59:59+03:00'), price: '990', when: 'до' + nb + '31 декабря',
+      next: 'с' + nb + '1' + nb + 'января' + nb + '— 1' + nb + '490' + nb + '₽, за' + nb + '48' + nb + 'часов до' + nb + 'старта' + nb + '— 1' + nb + '990' + nb + '₽' },
+    { until: Date.parse('2027-01-08T23:59:59+03:00'), price: '1' + nb + '490', when: 'до' + nb + '8 января',
+      next: 'с' + nb + '9' + nb + 'января' + nb + '— 1' + nb + '990' + nb + '₽' },
+    { until: Infinity, price: '1' + nb + '990', when: 'последние 48' + nb + 'часов до' + nb + 'старта', next: '' }
+  ];
+  var now = Date.now(), s = steps[steps.length - 1];
+  for (var i = 0; i < steps.length; i++) { if (now <= steps[i].until) { s = steps[i]; break; } }
+  function put(id, txt) { var e = document.getElementById(id); if (!e) return; e.textContent = txt; if (!txt) e.style.display = 'none'; }
+  put('pl-price', s.price + nb + '₽');
+  put('pl-when', s.when);
+  put('pl-next', s.next);
+  put('pl-btn', 'Войти в' + nb + 'игру · ' + s.price + nb + '₽');
+})();
+</script>
 </body>
 </html>
