@@ -131,14 +131,15 @@
 <div class="row stg" style="align-items:flex-start;gap:22px;margin-top:10px">
 <div data-r style="flex:1 1 340px;min-width:0;position:relative;border-radius:20px;padding:34px 30px 30px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box;border:1px solid rgba(196,160,100,.45)">
 <p class="it" style="font-size:30px;color:#F1DDA8">Игрок</p>
-<p style="font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#E3CCC3">Пишете сами, учитесь на&nbsp;эфирах и&nbsp;разборах</p>
+<p id="pl-tag" style="font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#F1DDA8">Ранний билет</p>
 <div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap"><span id="pl-price" style="font-family:'Playfair Display',Georgia,serif;font-size:clamp(48px,6vw,64px);line-height:1;color:#F6EEE4">990&nbsp;₽</span></div>
 <p id="pl-when" style="font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#F1DDA8">до&nbsp;31 декабря</p>
 <p id="pl-next" style="font-size:14px;line-height:1.5;color:#E3CCC3">с&nbsp;1&nbsp;января&nbsp;— 1&nbsp;490&nbsp;₽, за&nbsp;48&nbsp;часов до&nbsp;старта&nbsp;— 1&nbsp;990&nbsp;₽</p>
 <div class="hl" style="margin:8px 0 6px"></div>
 <p style="font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#C4A064">Что входит</p>
 <ul class="tl dk" style="font-size:15px;line-height:1.5"><li><b style="color:#F6EEE4;font-weight:700">7 дней практики</b>&nbsp;— голосовое и&nbsp;задание каждый день</li><li><b style="color:#F6EEE4;font-weight:700">5 живых эфиров со&nbsp;мной</b>&nbsp;— запись доступна 48&nbsp;часов</li><li><b style="color:#F6EEE4;font-weight:700">Три типа сценариев</b>&nbsp;— охватный, вовлекающий и&nbsp;продающий, по&nbsp;несколько дней на&nbsp;каждый</li><li><b style="color:#F6EEE4;font-weight:700">Механика истории</b>&nbsp;— структура сценария, как найти хук и&nbsp;удержать внимание до&nbsp;финала</li><li><b style="color:#F6EEE4;font-weight:700">Шаблоны сценариев</b> и&nbsp;чек-листы самопроверки</li><li><b style="color:#F6EEE4;font-weight:700">Шаблон контент-плана</b>&nbsp;— как разложить готовые сценарии по&nbsp;блогу на&nbsp;месяц вперёд</li><li><b style="color:#F6EEE4;font-weight:700">Общий чат участниц</b> и&nbsp;разборы лучших работ</li><li><b style="color:#F6EEE4;font-weight:700">Доступ ко&nbsp;всем материалам</b> ещё 2 недели после финала</li></ul>
-<div style="border:1px solid rgba(196,160,100,.5);background:rgba(241,221,168,.06);border-radius:14px;padding:14px 18px;margin:2px 0 4px">
+<div style="border:1px solid rgba(196,160,100,.5);background:rgba(241,221,168,.06);border-radius:14px;padding:18px 18px 14px;margin:2px 0 4px">
+<img class="gifts" src="assets/gifts.webp" alt="Два гайда в подарок: «Хуки для охвата и продаж» и «Удержание: открытая петля внимания»" width="331" height="263" loading="lazy" style="display:block;width:min(230px,100%);height:auto;margin:0 auto 12px">
 <p style="font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#C4A064;margin-bottom:6px">В подарок два гайда</p>
 <p style="font-size:15px;line-height:1.5;color:#F6EEE4">«Хуки для охвата и&nbsp;продаж» и&nbsp;«Удержание: открытая петля внимания»</p>
 </div>
@@ -209,15 +210,16 @@
 (function () {
   var nb = '\u00a0';
   var steps = [
-    { until: Date.parse('2026-12-31T23:59:59+03:00'), price: '990', when: 'до' + nb + '31 декабря',
+    { until: Date.parse('2026-12-31T23:59:59+03:00'), price: '990', tag: 'Ранний билет', when: 'до' + nb + '31 декабря',
       next: 'с' + nb + '1' + nb + 'января' + nb + '— 1' + nb + '490' + nb + '₽, за' + nb + '48' + nb + 'часов до' + nb + 'старта' + nb + '— 1' + nb + '990' + nb + '₽' },
-    { until: Date.parse('2027-01-08T23:59:59+03:00'), price: '1' + nb + '490', when: 'до' + nb + '8 января',
+    { until: Date.parse('2027-01-08T23:59:59+03:00'), price: '1' + nb + '490', tag: 'Билет в' + nb + 'игру', when: 'до' + nb + '8 января',
       next: 'с' + nb + '9' + nb + 'января' + nb + '— 1' + nb + '990' + nb + '₽' },
-    { until: Infinity, price: '1' + nb + '990', when: 'последние 48' + nb + 'часов до' + nb + 'старта', next: '' }
+    { until: Infinity, price: '1' + nb + '990', tag: 'Последний билет', when: 'последние 48' + nb + 'часов до' + nb + 'старта', next: '' }
   ];
   var now = Date.now(), s = steps[steps.length - 1];
   for (var i = 0; i < steps.length; i++) { if (now <= steps[i].until) { s = steps[i]; break; } }
   function put(id, txt) { var e = document.getElementById(id); if (!e) return; e.textContent = txt; if (!txt) e.style.display = 'none'; }
+  put('pl-tag', s.tag);
   put('pl-price', s.price + nb + '₽');
   put('pl-when', s.when);
   put('pl-next', s.next);

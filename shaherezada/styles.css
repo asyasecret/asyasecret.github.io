@@ -193,3 +193,8 @@ html[data-anim] .pring{stroke-dashoffset:1}
 @supports not (container-type:inline-size){.tbtn .ar{display:none}.tbtn .bt{margin:0}}
 .tnoar .tbtn .ar{display:none}.tnoar .tbtn .bt{margin:0}
 .gold.shine::after{width:30%;background:linear-gradient(100deg,rgba(255,255,255,0) 10%,rgba(255,255,255,.8) 50%,rgba(255,255,255,0) 90%)}
+
+/* подарочные гайды в карточке «Игрок» */
+@keyframes gfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.gifts{animation:gfloat 4.5s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.gifts{animation:none}}
