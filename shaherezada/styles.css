@@ -213,3 +213,23 @@ html[data-anim] .pring{stroke-dashoffset:1}
 .fw-l{display:block;margin-bottom:2px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#7A1828}
 .fw-k .fw-l{color:#9A7440}
 @media (max-width:820px){.fw-grid{grid-template-columns:minmax(0,1fr)}.fw-c{padding:26px 22px 24px}}
+
+/* 22.12: правки по разбору */
+.hero-hi{font-weight:600;color:#FFFFFF}
+.verdict{color:#FF7E78}
+.tc.t3{--c:#FF7E78}
+.au-stats .n{font-size:clamp(24px,2.6vw,34px)}
+.st-do{font-size:.55em;letter-spacing:.02em}
+.fw-b,.fw-k,.fw-w{font-size:17px}
+.fw-w{font-weight:600;color:#2A1015}
+.hero-price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0}
+#hp-price{font-family:'Playfair Display',Georgia,serif;font-size:30px;line-height:1;color:#F6EEE4}
+#hp-old{font-family:'Playfair Display',Georgia,serif;font-size:19px;color:#C9A9A0;text-decoration-thickness:2px}
+#hp-when{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#F1DDA8}
+.mbar{display:none}
+@media (max-width:820px){
+  .mbar{display:flex;align-items:center;justify-content:space-between;gap:12px;position:fixed;left:12px;right:12px;bottom:12px;z-index:70;padding:10px 10px 10px 18px;border-radius:999px;background:#4E0C18;border:1px solid rgba(196,160,100,.7);box-shadow:0 18px 40px -14px rgba(10,2,5,.8);text-decoration:none;transform:translateY(160%);transition:transform .35s cubic-bezier(.22,1,.36,1)}
+  .mbar.on{transform:none}
+  .mbar-p{font-family:'Playfair Display',Georgia,serif;font-size:17px;color:#F6EEE4;white-space:nowrap}
+  .mbar-b{flex:0 0 auto;padding:11px 16px;border-radius:999px;background:linear-gradient(180deg,#F6E2B0,#C9A464);color:#4E0C18;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+}
